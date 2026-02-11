@@ -1,0 +1,8 @@
+kivy==2.3.0
+matplotlib==3.9.2
+plyer==2.1.0
+kivy-garden==0.1.5
+kivy-garden.matplotlib==0.1.1.dev0
+requests==2.32.3
+certifi
+packaging==24.1

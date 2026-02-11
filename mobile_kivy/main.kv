@@ -1,0 +1,587 @@
+#:import dp kivy.metrics.dp
+#:set c_bg [0.94, 0.96, 0.98, 1]
+#:set c_card [1, 1, 1, 1]
+#:set c_primary [0.12, 0.36, 0.78, 1]
+#:set c_dark [0.14, 0.2, 0.3, 1]
+#:set c_green [0.13, 0.78, 0.36, 1]
+#:set c_red [0.88, 0.26, 0.26, 1]
+#:set c_bar [0.12, 0.22, 0.32, 1]
+#:set c_muted [0.45, 0.5, 0.6, 1]
+#:set c_login_a [0.35, 0.18, 0.6, 1]
+#:set c_login_b [0.18, 0.3, 0.7, 1]
+
+<CardBox@BoxLayout>:
+    padding: dp(14)
+    spacing: dp(10)
+    orientation: "vertical"
+    size_hint_y: None
+    height: self.minimum_height
+    canvas.before:
+        Color:
+            rgba: c_card
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(10),]
+        Color:
+            rgba: (0, 0, 0, 0.08)
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, dp(10))
+
+<SectionBar@BoxLayout>:
+    title: ""
+    size_hint_y: None
+    height: dp(34)
+    padding: dp(12), 0
+    canvas.before:
+        Color:
+            rgba: c_bar
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    Label:
+        text: root.title
+        color: (1, 1, 1, 1)
+        bold: True
+        font_size: "14sp"
+        text_size: self.size
+        valign: "middle"
+        halign: "left"
+
+<PillButton@Button>:
+    background_normal: ""
+    background_color: c_primary
+    color: (1, 1, 1, 1)
+    size_hint_y: None
+    height: dp(44)
+    bold: True
+
+<TypeToggle@ToggleButton>:
+    group: "tx_type"
+    background_normal: ""
+    background_color: c_primary if self.state == "down" else (0.85, 0.88, 0.92, 1)
+    color: (1, 1, 1, 1) if self.state == "down" else c_dark
+    size_hint_y: None
+    height: dp(44)
+    bold: True
+
+<RoundedInput@TextInput>:
+    multiline: False
+    padding: dp(10), dp(10)
+    background_normal: ""
+    background_active: ""
+    background_color: (1, 1, 1, 1)
+    font_size: "20sp"
+    foreground_color: (0, 0, 0, 1)
+    disabled_foreground_color: (0, 0, 0, 1)
+    hint_text_color: (0.75, 0.78, 0.82, 1)
+    cursor_color: (0, 0, 0, 1)
+    selection_color: (0.7, 0.82, 1, 0.6)
+    opacity: 1
+    on_text: self.foreground_color = (0, 0, 0, 1)
+    on_focus: self.foreground_color = (0, 0, 0, 1)
+    canvas.before:
+        Color:
+            rgba: (1, 1, 1, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(10),]
+        Color:
+            rgba: (0, 0, 0, 0.12)
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, dp(10))
+
+<BudgetBar>:
+    size_hint_y: None
+    height: dp(12)
+    canvas:
+        Color:
+            rgba: (0.85, 0.87, 0.9, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(6),]
+        Color:
+            rgba: self.bar_color
+        RoundedRectangle:
+            pos: self.pos
+            size: (self.width * min(self.percent, 1), self.height)
+            radius: [dp(6),]
+
+<BudgetRow>:
+    orientation: "vertical"
+    spacing: dp(6)
+    size_hint_y: None
+    height: dp(66)
+    BoxLayout:
+        size_hint_y: None
+        height: dp(22)
+        Label:
+            text: root.title
+            color: c_dark
+            bold: True
+            halign: "left"
+            text_size: self.size
+        Label:
+            text: root.spent_text + " / " + root.limit_text
+            color: c_dark
+            halign: "right"
+            text_size: self.size
+    BudgetBar:
+        percent: root.percent
+        bar_color: root.bar_color
+
+<ChartCard>:
+    size_hint_y: None
+    height: dp(220)
+
+<MetricCard@BoxLayout>:
+    orientation: "vertical"
+    padding: dp(12)
+    spacing: dp(4)
+    size_hint_y: None
+    height: dp(82)
+    canvas.before:
+        Color:
+            rgba: c_card
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(12),]
+        Color:
+            rgba: (0, 0, 0, 0.08)
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, dp(12))
+
+<BadgeLabel@Label>:
+    font_size: "12sp"
+    color: c_muted
+    size_hint_y: None
+    height: dp(18)
+    text_size: self.size
+    valign: "middle"
+
+<NotificationRow>:
+    size_hint_y: None
+    height: dp(54)
+    padding: dp(10), dp(8)
+    spacing: dp(10)
+    canvas.before:
+        Color:
+            rgba: (0.97, 0.98, 0.99, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(12),]
+        Color:
+            rgba: (0, 0, 0, 0.06)
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, dp(12))
+    BoxLayout:
+        size_hint_x: None
+        width: dp(38)
+        canvas.before:
+            Color:
+                rgba: root.icon_bg
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [dp(12),]
+        Label:
+            text: root.icon_text
+            color: (1, 1, 1, 1)
+            bold: True
+            font_size: "16sp"
+    BoxLayout:
+        orientation: "vertical"
+        spacing: dp(2)
+        Label:
+            text: root.title
+            color: c_dark
+            bold: True
+            font_size: "13sp"
+            halign: "left"
+            text_size: self.size
+        Label:
+            text: root.body
+            color: c_muted
+            font_size: "12sp"
+            halign: "left"
+            text_size: self.size
+    Label:
+        text: root.time_text
+        color: c_muted
+        font_size: "11sp"
+        size_hint_x: None
+        width: dp(56)
+        halign: "right"
+        text_size: self.size
+        valign: "middle"
+
+<NavButton@Button>:
+    background_normal: ""
+    background_color: (0, 0, 0, 0)
+    color: c_muted
+    bold: True
+    font_size: "12sp"
+
+<BottomNav@BoxLayout>:
+    size_hint_y: None
+    height: dp(64)
+    padding: dp(10), dp(8)
+    spacing: dp(8)
+    canvas.before:
+        Color:
+            rgba: (1, 1, 1, 1)
+        Rectangle:
+            pos: self.pos
+            size: self.size
+        Color:
+            rgba: (0, 0, 0, 0.10)
+        Line:
+            points: [self.x, self.y + self.height, self.right, self.y + self.height]
+    NavButton:
+        text: "Accueil"
+    NavButton:
+        text: "Budgets"
+    NavButton:
+        text: "Rapports"
+    NavButton:
+        text: "Parametres"
+
+# ==========================
+# LOGIN SCREEN (INCHANGÉ)
+# ==========================
+<LoginScreen>:
+    name: "login"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(18)
+        spacing: dp(12)
+        canvas.before:
+            Color:
+                rgba: c_login_a
+            Rectangle:
+                pos: self.pos
+                size: self.size
+            Color:
+                rgba: c_login_b
+            Rectangle:
+                pos: (self.x, self.y + self.height * 0.35)
+                size: (self.width, self.height * 0.65)
+            Color:
+                rgba: (1, 1, 1, 0.08)
+            Ellipse:
+                pos: (self.x + dp(10), self.y + self.height * 0.65)
+                size: (dp(120), dp(120))
+            Color:
+                rgba: (1, 1, 1, 0.06)
+            Ellipse:
+                pos: (self.right - dp(160), self.y + dp(20))
+                size: (dp(140), dp(140))
+        AnchorLayout:
+            anchor_x: "center"
+            anchor_y: "center"
+            CardBox:
+                size_hint_x: None
+                width: min(self.parent.width * 0.9, dp(420))
+                canvas.before:
+                    Color:
+                        rgba: (1, 1, 1, 1)
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(22),]
+                    Color:
+                        rgba: (0, 0, 0, 0.12)
+                    Line:
+                        rounded_rectangle: (self.x, self.y, self.width, self.height, dp(22))
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(52)
+                    padding: 0, 0, 0, dp(2)
+                    BoxLayout:
+                        orientation: "vertical"
+                        spacing: dp(2)
+                        Label:
+                            text: "Gestion de revenu"
+                            color: (0.2, 0.2, 0.28, 1)
+                            bold: True
+                            font_size: "22sp"
+                        Label:
+                            text: "Bonjour! Connecte-toi."
+                            color: c_muted
+                            font_size: "12sp"
+                            size_hint_y: None
+                            height: dp(18)
+                Label:
+                    text: "Connexion"
+                    color: c_dark
+                    font_size: "14sp"
+                    bold: True
+                    size_hint_y: None
+                    height: dp(20)
+                RoundedInput:
+                    id: login_user
+                    hint_text: "Nom d'utilisateur"
+                    hint_text_color: (0.85, 0.86, 0.88, 1)
+                    foreground_color: (0.0, 0.0, 0.0, 1)
+                    size_hint_y: None
+                    height: dp(44)
+                RoundedInput:
+                    id: login_pass
+                    hint_text: "Mot de passe"
+                    password: True
+                    hint_text_color: (0.85, 0.86, 0.88, 1)
+                    foreground_color: (0.0, 0.0, 0.0, 1)
+                    size_hint_y: None
+                    height: dp(44)
+                Label:
+                    text: root.message
+                    color: c_red
+                    size_hint_y: None
+                    height: dp(20)
+                PillButton:
+                    text: "Se connecter"
+                    on_press: root.do_login(login_user.text, login_pass.text)
+
+# ==========================
+# MAIN SCREEN
+# ==========================
+<MainScreen>:
+    name: "main"
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: c_bg
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(62)
+            padding: dp(14), 0
+            canvas.before:
+                Color:
+                    rgba: c_primary
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            Label:
+                text: "Transaction Rapide"
+                color: (1, 1, 1, 1)
+                bold: True
+                font_size: "20sp"
+
+        ScrollView:
+            do_scroll_x: False
+            bar_width: dp(4)
+            BoxLayout:
+                orientation: "vertical"
+                padding: dp(14), dp(14), dp(14), dp(14)
+                spacing: dp(12)
+                size_hint_y: None
+                height: self.minimum_height
+
+                CardBox:
+                    spacing: dp(10)
+                    Label:
+                        text: "Transaction Rapide"
+                        color: c_dark
+                        bold: True
+                        font_size: "16sp"
+                        size_hint_y: None
+                        height: dp(22)
+                        halign: "left"
+                        text_size: self.size
+
+                    BoxLayout:
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(18)
+                        BadgeLabel:
+                            text: "Montant"
+                            halign: "left"
+                        BadgeLabel:
+                            text: "Categorie"
+                            halign: "left"
+
+                    BoxLayout:
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(44)
+                        RoundedInput:
+                            id: amount_input
+                            hint_text: "Ar 50.00"
+                            size_hint_x: 0.55
+                        Spinner:
+                            id: category_spinner
+                            text: "Categorie" if len(app.categories) == 0 else app.categories[0]
+                            values: app.categories
+                            size_hint_x: 0.45
+
+                    BoxLayout:
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(18)
+                        BadgeLabel:
+                            text: "Compte"
+                            halign: "left"
+
+                    BoxLayout:
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(44)
+                        Spinner:
+                            id: account_spinner
+                            text: "Compte" if len(app.account_names) == 0 else app.account_names[0]
+                            values: app.account_names
+
+                    BoxLayout:
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(44)
+                        TypeToggle:
+                            id: income_toggle
+                            text: "Revenu"
+                            background_color: c_green if self.state == "down" else (0.85, 0.88, 0.92, 1)
+                            size_hint_x: 0.5
+                        TypeToggle:
+                            id: expense_toggle
+                            text: "Depense"
+                            state: "down"
+                            background_color: c_red if self.state == "down" else (0.85, 0.88, 0.92, 1)
+                            size_hint_x: 0.5
+
+                    PillButton:
+                        text: "Ajouter la transaction"
+                        on_press:
+                            app.add_transaction(amount_input.text, category_spinner.text, "income" if income_toggle.state == "down" else "expense", account_spinner.text)
+                            amount_input.text = ""
+
+                SectionBar:
+                    title: "Tableau de Bord"
+
+                BoxLayout:
+                    spacing: dp(10)
+                    size_hint_y: None
+                    height: dp(86)
+
+                    MetricCard:
+                        size_hint_x: 0.5
+                        Label:
+                            text: "Solde total"
+                            color: c_dark
+                            font_size: "12sp"
+                            halign: "left"
+                            text_size: self.size
+                        Label:
+                            text: "Ar {:.2f}".format(app.total_balance)
+                            color: c_primary
+                            bold: True
+                            font_size: "20sp"
+                            halign: "left"
+                            text_size: self.size
+
+                    MetricCard:
+                        size_hint_x: 0.5
+                        Label:
+                            text: "Revenus mensuels"
+                            color: c_dark
+                            font_size: "12sp"
+                            halign: "left"
+                            text_size: self.size
+                        BoxLayout:
+                            size_hint_y: None
+                            height: dp(28)
+                            Label:
+                                text: "Ar {:.2f}".format(app.total_income)
+                                color: c_green
+                                bold: True
+                                font_size: "16sp"
+                                halign: "left"
+                                text_size: self.size
+                            Label:
+                                text: "Ar {:.2f}".format(app.total_expense)
+                                color: c_red
+                                bold: True
+                                font_size: "16sp"
+                                halign: "right"
+                                text_size: self.size
+
+                CardBox:
+                    Label:
+                        text: "Apercu revenus & depenses"
+                        color: c_dark
+                        bold: True
+                        font_size: "14sp"
+                        size_hint_y: None
+                        height: dp(20)
+                        halign: "left"
+                        text_size: self.size
+                    ChartCard:
+                        id: chart_card
+
+                SectionBar:
+                    title: "Gestion des Budgets"
+                CardBox:
+                    spacing: dp(10)
+                    Label:
+                        text: "Ajouter un budget"
+                        color: c_dark
+                        bold: True
+                        font_size: "16sp"
+                        size_hint_y: None
+                        height: dp(22)
+                        halign: "left"
+                        text_size: self.size
+                    BoxLayout:
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(44)
+                        Spinner:
+                            id: budget_category_spinner
+                            text: "Categorie" if len(app.categories) == 0 else app.categories[0]
+                            values: app.categories
+                            size_hint_x: 0.6
+                        RoundedInput:
+                            id: budget_amount_input
+                            hint_text: "Ar 0.00"
+                            size_hint_x: 0.4
+                    PillButton:
+                        text: "Enregistrer le budget"
+                        on_press:
+                            app.add_budget(budget_category_spinner.text, budget_amount_input.text)
+                            budget_amount_input.text = ""
+                CardBox:
+                    BoxLayout:
+                        id: budget_list
+                        orientation: "vertical"
+                        spacing: dp(8)
+                        size_hint_y: None
+                        height: self.minimum_height
+
+                SectionBar:
+                    title: "Notifications"
+                CardBox:
+                    spacing: dp(8)
+                    BoxLayout:
+                        id: notification_list
+                        orientation: "vertical"
+                        spacing: dp(6)
+                        size_hint_y: None
+                        height: self.minimum_height
+
+
+                Widget:
+                    size_hint_y: None
+                    height: dp(8)
+
+        BottomNav:
+
+RootManager:
+    LoginScreen:
+    MainScreen:
